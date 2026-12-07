@@ -4689,5 +4689,6 @@
 {"date":"2026-12-02","maxTemp":16.4,"minTemp":8.4,"weatherCodes":[0,3,3],"latitude":35.6743,"longitude":139.7925},
 {"date":"2026-12-03","maxTemp":18.4,"minTemp":8.6,"weatherCodes":[3,2,0],"latitude":35.6743,"longitude":139.7925},
 {"date":"2026-12-05","maxTemp":16.7,"minTemp":6.6,"weatherCodes":[0,0,1],"latitude":35.6743,"longitude":139.7925},
-{"date":"2026-12-06","maxTemp":20.7,"minTemp":9.5,"weatherCodes":[3,3,3],"latitude":35.6743,"longitude":139.7925}
+{"date":"2026-12-06","maxTemp":20.7,"minTemp":9.5,"weatherCodes":[3,3,3],"latitude":35.6743,"longitude":139.7925},
+{"date":"2026-12-07","maxTemp":14.4,"minTemp":11.9,"weatherCodes":[3,3,3],"latitude":35.6743,"longitude":139.7925}
 ]
