@@ -23,7 +23,7 @@ git pull origin master
 ```
 
 ### 2. Download Latest UTF-8 CSV
-Uses the dedicated Chrome profile (`~/.chrome-profiles/twilog-sync`, overridable via `TWILOG_CHROME_PROFILE_DIR`) headlessly to save the UTF-8 CSV to `~/Downloads`:
+Uses the dedicated Chrome profile (`~/.chrome-profiles/twilog-sync`, overridable via `TWILOG_CHROME_PROFILE_DIR`) headlessly to save the UTF-8 CSV to `~/Downloads`, and automatically deletes `gada_twt-*.csv` files in `~/Downloads` older than 3 days on success:
 ```bash
 npm run download_twilogs
 # Fallback if .npmrc script-shell=bash is unavailable on Windows:

@@ -48,8 +48,43 @@ async function main() {
 
     const stat = await fs.stat(destPath);
     console.log(`Downloaded: ${destPath} (${stat.size} bytes)`);
+
+    await cleanupOldCsvs(DOWNLOAD_DIR, destPath);
   } finally {
     await context.close();
+  }
+}
+
+const RETENTION_DAYS = 3;
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+const TWILOG_CSV_PATTERN = /^gada_twt-(\d{2})(\d{2})(\d{2})\.csv$/;
+
+/**
+ * Deletes `gada_twt-YYMMDD.csv` files in `downloadDir` older than `RETENTION_DAYS`
+ * relative to today's local calendar date, excluding `keepPath`.
+ */
+async function cleanupOldCsvs(downloadDir, keepPath) {
+  const now = new Date();
+  const todayUtcMs = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const keepName = path.basename(keepPath);
+  const entries = await fs.readdir(downloadDir, { withFileTypes: true });
+
+  for (const entry of entries) {
+    if (!entry.isFile() || entry.name === keepName) continue;
+    const match = TWILOG_CSV_PATTERN.exec(entry.name);
+    if (!match) continue;
+
+    const year = 2000 + Number(match[1]);
+    const month = Number(match[2]) - 1;
+    const day = Number(match[3]);
+    const fileUtcMs = Date.UTC(year, month, day);
+    const ageDays = (todayUtcMs - fileUtcMs) / MS_PER_DAY;
+
+    if (ageDays > RETENTION_DAYS) {
+      const targetPath = path.join(downloadDir, entry.name);
+      await fs.unlink(targetPath);
+      console.log(`Deleted old CSV: ${targetPath}`);
+    }
   }
 }
 
