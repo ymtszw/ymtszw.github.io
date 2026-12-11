@@ -218,6 +218,7 @@ batchAddObjectsOnBuild twilogs =
             -- 巨大すぎてAlgoliaのBatch APIの制限に抵触した実績のあるtwilog ID
             [ "2017415820381720620"
             , "2031580477740708210"
+            , "2130955210600415436"
             ]
     in
     do (BackendTask.map2 Tuple.pair (requireEnv "ALGOLIA_APP_ID") (requireEnv "ALGOLIA_ADMIN_KEY")) <|
